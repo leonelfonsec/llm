@@ -1,0 +1,53 @@
+httpx
+pydantic
+google
+google-ai-generativelanguage
+google-api-core
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib
+googleapis-common-protos
+aiofiles
+fastapi
+uvicorn[standard]
+starlette
+anyio
+
+# LangChain and RAG dependencies
+langchain
+langchain-core
+langchain-experimental
+langchain-text-splitters
+langchain-community
+langchain-chroma
+chromadb
+ragas 
+
+# Document dependecies
+pypdf
+unstructured
+markdown
+
+# Preprocessing dependencies
+markitdown
+
+datasets
+
+# Google AI dependencies
+langchain-google-genai
+google-generativeai
+python-dotenv
+
+# Reranking dependencies
+cohere
+langchain-cohere
+sentence-transformers
+
+# Query rewriting dependencies
+langchain-huggingface
+scikit-learn
+ipywidgets
+ipykernel
+faiss-cpu
+pydantic

@@ -1,0 +1,39 @@
+[
+    {
+        "source_url": "{{valid_url}}",
+        "collection_name": "{{collection_name}}",
+        "chunking_config": {
+            "chunk_size": 400,
+            "chunk_overlap": 80,
+            "chunking_strategy": "recursive_character",
+            "separators": ["\n\n", "\n", ". ", " ", ""]
+        },
+        "processing_options": {
+            "max_file_size_mb": 50,
+            "timeout_per_file_seconds": 300
+        },
+        "embedding_config": {
+            "model": "embedding-001",
+            "batch_size": 90,
+            "retry_attempts": 3
+        }
+    },
+    {
+        "source_url": "{{valid_url}}",
+        "collection_name": "{{collection_name}}",
+        "chunking_config": {
+            "chunking_strategy": "fixed_size",
+            "chunk_size": 180,
+            "chunk_overlap": 30
+        },
+        "processing_options": {
+            "max_file_size_mb": 50,
+            "timeout_per_file_seconds": 300
+        },
+        "embedding_config": {
+            "model": "embedding-001",
+            "batch_size": 90,
+            "retry_attempts": 3
+        }
+    }
+]

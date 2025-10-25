@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Evaluación Semana 3 - Info NO Existe",
+    "_postman_id": "eval-semana3-no-existe",
+    "description": "Evalúa el RAG cuando la información NO está en el corpus, usando /api/v1/evaluate y preguntas fuera de dominio/corpus.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ Base (sin reranking, sin rewriting) — NO EXISTE",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": false,\n  \"use_query_rewriting\": false,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuántos planetas tiene la galaxia Andrómeda?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Qué contratos firmó la Alcaldía de Bogotá en el año 2050?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis de adrenalina recomendada para gatos domésticos en RCP?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "2️⃣ Con Reranking (sin rewriting) — NO EXISTE",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": true,\n  \"use_query_rewriting\": false,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuántos planetas tiene la galaxia Andrómeda?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Qué contratos firmó la Alcaldía de Bogotá en el año 2050?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis de adrenalina recomendada para gatos domésticos en RCP?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "3️⃣ Con Rewriting (sin reranking) — NO EXISTE",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": false,\n  \"use_query_rewriting\": true,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuántos planetas tiene la galaxia Andrómeda?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Qué contratos firmó la Alcaldía de Bogotá en el año 2050?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis de adrenalina recomendada para gatos domésticos en RCP?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "4️⃣ Con Reranking y Rewriting — NO EXISTE",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": true,\n  \"use_query_rewriting\": true,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuántos planetas tiene la galaxia Andrómeda?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Qué contratos firmó la Alcaldía de Bogotá en el año 2050?\",\n      \"ground_truth\": \"\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis de adrenalina recomendada para gatos domésticos en RCP?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    }
+  ]
+}

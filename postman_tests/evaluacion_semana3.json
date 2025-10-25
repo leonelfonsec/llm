@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Evaluación Semana 3 - MISW4411 Grupo 22",
+    "_postman_id": "eval-semana3-grupo22",
+    "description": "Evalúa el RAG con y sin reranking/rewriting usando el endpoint /api/v1/evaluate",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ Evaluación - Base (sin reranking, sin rewriting)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": false,\n  \"use_query_rewriting\": false,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuál es la frecuencia y la profundidad de compresiones en RCP avanzada según AHA 2020–2024?\",\n      \"ground_truth\": \"Compresiones a 100–120 por minuto y 5–6 cm de profundidad en adultos.\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis e intervalo de adrenalina en ritmos no desfibrilables?\",\n      \"ground_truth\": \"Adrenalina 1 mg IV cada 3–5 minutos en ritmos no desfibrilables.\"\n    },\n    {\n      \"question\": \"¿Qué contratos tienen valores de 140 millones?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "2️⃣ Evaluación - Con Reranking (sin rewriting)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": true,\n  \"use_query_rewriting\": false,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuál es la frecuencia y la profundidad de compresiones en RCP avanzada según AHA 2020–2024?\",\n      \"ground_truth\": \"Compresiones a 100–120 por minuto y 5–6 cm de profundidad en adultos.\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis e intervalo de adrenalina en ritmos no desfibrilables?\",\n      \"ground_truth\": \"Adrenalina 1 mg IV cada 3–5 minutos en ritmos no desfibrilables.\"\n    },\n    {\n      \"question\": \"¿Qué contratos tienen valores de 140 millones?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "3️⃣ Evaluación - Con Rewriting (sin reranking)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": false,\n  \"use_query_rewriting\": true,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuál es la frecuencia y la profundidad de compresiones en RCP avanzada según AHA 2020–2024?\",\n      \"ground_truth\": \"Compresiones a 100–120 por minuto y 5–6 cm de profundidad en adultos.\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis e intervalo de adrenalina en ritmos no desfibrilables?\",\n      \"ground_truth\": \"Adrenalina 1 mg IV cada 3–5 minutos en ritmos no desfibrilables.\"\n    },\n    {\n      \"question\": \"¿Qué contratos tienen valores de 140 millones?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    },
+    {
+      "name": "4️⃣ Evaluación - Con Reranking y Rewriting",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_url\": \"http://localhost:8000\",\n  \"collection\": \"test_collection\",\n  \"top_k\": 5,\n  \"use_reranking\": true,\n  \"use_query_rewriting\": true,\n  \"questions\": [\n    {\n      \"question\": \"¿Cuál es la frecuencia y la profundidad de compresiones en RCP avanzada según AHA 2020–2024?\",\n      \"ground_truth\": \"Compresiones a 100–120 por minuto y 5–6 cm de profundidad en adultos.\"\n    },\n    {\n      \"question\": \"¿Cuál es la dosis e intervalo de adrenalina en ritmos no desfibrilables?\",\n      \"ground_truth\": \"Adrenalina 1 mg IV cada 3–5 minutos en ritmos no desfibrilables.\"\n    },\n    {\n      \"question\": \"¿Qué contratos tienen valores de 140 millones?\",\n      \"ground_truth\": \"\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/evaluate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "evaluate"]
+        }
+      }
+    }
+  ]
+}
